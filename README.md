@@ -1,7 +1,7 @@
 <div align="center">
 
 <p>
-<a href="https://achraf-abdelkebir.vercel.app/"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/hero-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/hero-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" alt="Achraf Abdelkebir. Data Engineer, BI Engineer, Data Analyst, Data Scientist. I turn raw data into decisions. Computer engineer from ESI Algiers, now in a Master's at Polytech Lyon." width="100%"></picture></a>
+<a href="https://achraf-abdelkebir.vercel.app/"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/hero-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/hero-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" alt="Achraf Abdelkebir. Data Engineer, BI Engineer, Data Analyst, Data Scientist. I turn raw data into decisions. Computer engineer from ESI Algiers, now a student at Polytech Lyon." width="100%"></picture></a>
 </p>
 
 <p>

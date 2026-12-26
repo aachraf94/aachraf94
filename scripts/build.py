@@ -194,8 +194,8 @@ def hero(t, m, _):
     fs2 = 13 if m else 16
     y += 38 if m else 46
     lines = ["I turn raw data into decisions."]
-    lines += ["Computer engineer from ESI Algiers,", "now in a Master's at Polytech Lyon."] if m else [
-        "Computer engineer from ESI Algiers, now in a Master's at Polytech Lyon."]
+    lines += ["Computer engineer from ESI Algiers,", "now a student at Polytech Lyon."] if m else [
+        "Computer engineer from ESI Algiers, now a student at Polytech Lyon."]
     for i, line in enumerate(lines):
         out += text(left, y + i * fs2 * 1.6, line, fs2, "rise " + ("s" if i == 0 else "m"), extra=f'style="animation-delay:{3 + i * .15:.2f}s"')
     css = f'''
