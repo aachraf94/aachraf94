@@ -303,9 +303,9 @@ def city(t, m, d):
     week = collections.Counter()
     for date, n in d["days"].items():
         week[date.year, min((date.timetuple().tm_yday - 1) // 7, 51)] += n
-    a = (w - (52 if m else 72)) / (52 + len(years))
+    a = (w - (24 if m else 40)) / (52 + len(years))
     b = a * .46
-    ox, oy = (46 if m else 56) + len(years) * a, 186 if m else 92
+    ox, oy = (12 if m else 20) + len(years) * a, 186 if m else 92
     peak, tall, k = max(max(week.values()), 1), 60 if m else 104, .86
     flat, towers = "", ""
     this_week = (d["today"].timetuple().tm_yday - 1) // 7
@@ -332,9 +332,6 @@ def city(t, m, d):
                        f'<g class="roof" style="--z:{z:.1f}px;animation-delay:{delay}"><path d="{top(x, y, z)}" fill="{color}"/>'
                        f'<path class="scan" d="{top(x, y, z)}" fill="#fff" opacity="0" style="animation-delay:{3 + wk * .06:.2f}s"/></g>')
     out = f'<path d="{flat}" fill="{t["tile"]}"/>' + towers
-    for row, year in ((0, years[0]), (len(years) - 1, years[-1])):
-        x, y = ox - row * a, oy + row * b
-        out += text(x - a - 5, y + b + 1, year, 11 if m else 12.5, "m", "end")
 
     stats = [(d["total"], "contributions since 2022"), (d["year"], "in the last 12 months"),
              (d["merged"], "merged pull requests"), (d["streak"], "days, longest streak")]
@@ -346,7 +343,8 @@ def city(t, m, d):
         out += counter(x, y, value, s, t["ink"]) + text(x, y + (20 if m else 24), label, 13 if m else 14, "m")
 
     if not m:
-        out += text(20, 424, "Each tower is one week.", 14, "m")
+        out += text(20, 428, "Each tower is one week, private work included.", 14, "m")
+        out += text(20, 449, f"One row per year, from {years[-1]} in front to {years[0]} at the back.", 14, "m")
 
     # Main language of each public repository.
     top5 = d["langs"].most_common(5)
@@ -508,6 +506,232 @@ def charity(t):
                 "Cœur Espoir: an open-source website for charities with donations, volunteers, stock and public impact figures.")
 
 
+# ---------------------------------------------------------------- 6. Path
+
+# lane, date, title, details (newest first, like git log)
+PATH = [
+    (0, "Sep 2026", "Polytech Lyon", "engineering school, student"),
+    (0, "Jun 2026", "ESI Algiers", "computer engineering degree, with honours"),
+    (2, "Jan 2026", "Code213", "Data Science and BI coach"),
+    (2, "Dec 2025", "Sonatrach", "data scientist intern"),
+    (2, "Oct 2025", "Samsung Innovation Campus", "AI intern, best capstone project"),
+    (1, "Sep 2025", "LOGIQ", "data and BI engineer, for Yalidine Express"),
+    (1, "Oct 2024", "Ourquilane, Yalidine group", "software engineer and data analyst"),
+    (1, "Jul 2024", "Ourquilane, Yalidine group", "software engineering intern"),
+    (3, "Jan 2022", "Scientific Club of ESI", "from member to vice president"),
+    (0, "Sep 2021", "ESI Algiers", "first day of computer science"),
+]
+
+
+def journey(t, m, _):
+    rh, gap, x0, y0 = (52, 21, 24, 84) if m else (46, 28, 36, 88)
+    w, h = 420 if m else 860, y0 + rh * len(PATH) - 14
+    colors = [t["gold"], t["silver"], t["bronze"], t["silver3"]]
+
+    def at(lane, row):
+        return x0 + lane * gap, y0 + row * rh
+
+    def branch(lane, fork, first, merge):
+        """Leaves main at row `fork`, runs up its lane and merges back at row `merge`."""
+        (ax, ay), (bx, by), (cx, cy) = at(0, fork), at(lane, first), at(0, merge)
+        return (f"M{ax} {ay}C{ax} {ay - rh * .6:.0f} {bx} {ay - rh * .3:.0f} {bx} {ay - rh * .9:.0f}V{cy + rh * .9:.0f}"
+                f"C{bx} {cy + rh * .3:.0f} {cx} {cy + rh * .6:.0f} {cx} {cy}")
+
+    x, top = at(0, 0)
+    lanes = [(f"M{x} {at(0, 9)[1]}V{top}", 0, 0), (branch(3, 9, 8, 1), 3, .3), (branch(1, 8, 7, 1), 1, .7), (branch(2, 5, 4, 1), 2, 1.3)]
+    out = text(12 if m else 20, 34, "My path, as a git log", 22 if m else 26, "b")
+    for i, (d, lane, delay) in enumerate(lanes[::-1]):
+        out += f'<path class="draw" pathLength="1" d="{d}" fill="none" stroke="{colors[lane]}" stroke-width="3" stroke-linecap="round" style="animation-delay:{delay}s"/>'
+        out += packets(d, t["ink"], 7 - lane, 2, 6, i * .8)
+    tx = x0 + 3 * gap + (24 if m else 34)
+    for row, (lane, date, title, details) in enumerate(PATH):
+        cx, cy = at(lane, row)
+        delay = f'style="animation-delay:{.3 + (len(PATH) - row) * .16:.2f}s"'
+        if row == 0:
+            out += f'<circle class="head" cx="{cx}" cy="{cy}" r="11" fill="none" stroke="{t["gold"]}" stroke-width="2"/>'
+        out += f'<circle class="dot" cx="{cx}" cy="{cy}" r="7" fill="{t["card"]}" stroke="{colors[lane]}" stroke-width="3.5" {delay}/>'
+        if m:
+            out += f'<g class="rise" {delay}>{text(tx, cy - 2, title, 15, "s")}{text(tx, cy + 16, f"{date}, {details}", 12.5, "m")}</g>'
+        else:
+            out += (f'<g class="rise" {delay}>{text(tx, cy + 5, date, 14, "m")}<text x="{tx + 84}" y="{cy + 5}"><tspan font-size="16.5" class="s">{title}</tspan>'
+                    f'<tspan dx="12" font-size="15" class="m">{details}</tspan></text></g>')
+    css = f"""
+.draw{{stroke-dasharray:1;animation:draw 2.2s ease-in-out backwards}}@keyframes draw{{from{{stroke-dashoffset:1}}}}
+.dot,.head{{transform-box:fill-box;transform-origin:center}}
+.dot{{animation:pop .6s {EASE} backwards}}@keyframes pop{{from{{transform:scale(0)}}}}
+.head{{animation:head 2.2s ease-out infinite}}@keyframes head{{from{{transform:scale(.6);opacity:1}}to{{transform:scale(1.7);opacity:0}}}}"""
+    return svg(w, h, t, "My path. " + ". ".join(f"{d}: {a}, {b}" for _, d, a, b in PATH), out, css)
+
+
+# ---------------------------------------------------------------- 7. Rotating sphere
+
+TOOLS = ("Python SQL R Java Kotlin TypeScript JavaScript PostgreSQL MySQL Oracle MongoDB Redis Dagster Talend Pentaho Alteryx Spark "
+         "Power_BI DAX Tableau Excel Streamlit Plotly PyTorch TensorFlow scikit-learn Hugging_Face pandas RAG Django Next.js Express "
+         "Angular Prisma Docker Nginx Git Linux").split()
+
+
+def sphere(t):
+    """A real 3D rotation made of two cosine movements, a quarter turn apart."""
+    size, radius, turn, tilt = 410, 150, 26, .3
+    out = ""
+    for i, k in enumerate((-.75, -.4, 0, .4, .75)):
+        ry = radius * math.sqrt(1 - k * k)
+        out += (f'<ellipse cx="205" cy="{205 + k * radius * math.cos(tilt):.0f}" rx="{ry:.0f}" ry="{ry * math.sin(tilt):.0f}" fill="none" stroke="{t["line"]}" '
+                f'stroke-dasharray="2 7" stroke-linecap="round" stroke-width="2" class="lat"/>')
+    for i, name in enumerate(TOOLS):
+        v = 1 - 2 * (i + .5) / len(TOOLS)
+        ring, phase = math.sqrt(1 - v * v), (i * .381966) % 1
+        rx, dy = radius * ring, radius * ring * math.sin(tilt)
+        a, b = -turn * phase, -turn * ((phase + .25) % 1)
+        now_x, now_z = -math.cos(phase * 2 * math.pi), -math.cos((phase + .25) * 2 * math.pi)
+        color = t[("gold", "silver", "bronze")[i % 3]]
+        out += (f'<g transform="translate(205 {205 - v * radius * math.cos(tilt) + 5:.0f})"><g class="sx" style="--r:{rx:.0f}px;--n:{now_x * rx:.0f}px;animation-delay:{a:.2f}s">'
+                f'<g class="sz" style="--d:{dy:.0f}px;--m:{now_z * dy:.0f}px;--o:{.6 + now_z * .4:.2f};animation-delay:{b:.2f}s">'
+                f'<text class="s" font-size="16" text-anchor="middle" style="fill:{color}">{name.replace("_", " ")}</text></g></g></g>')
+    css = f"""
+.sx{{transform:translateX(var(--n));animation:sx {turn / 2}s cubic-bezier(.364,0,.636,1) infinite alternate}}
+@keyframes sx{{from{{transform:translateX(calc(var(--r)*-1))}}to{{transform:translateX(var(--r))}}}}
+.sz{{transform:translateY(var(--m));opacity:var(--o);animation:sz {turn / 2}s cubic-bezier(.364,0,.636,1) infinite alternate}}
+@keyframes sz{{from{{transform:translateY(calc(var(--d)*-1)) scale(.55);opacity:.16}}to{{transform:translateY(var(--d)) scale(1.2);opacity:1}}}}
+.lat{{animation:lat 3s linear infinite}}@keyframes lat{{to{{stroke-dashoffset:-18}}}}"""
+    frame = rect(.75, .75, size - 1.5, size - 1.5, 14, t["card"], t["line"], 'stroke-width="1.5"')
+    return svg(size, size, t, "The tools I use: " + ", ".join(TOOLS).replace("_", " "), frame + out, css)
+
+
+# ---------------------------------------------------------------- 8. Year ring
+
+def ring(t, d):
+    size, c, inner = 410, 205, 84
+    days = [d["today"] - dt.timedelta(days=364 - i) for i in range(365)]
+    counts = [d["days"].get(day, 0) for day in days]
+    peak, active = max(max(counts), 1), sum(n > 0 for n in counts)
+    out = ""
+    for i, (day, n) in enumerate(zip(days, counts)):
+        angle = i / 365 * 360
+        level = (n / peak) ** .45
+        length = 3 + level * 78 if n else 2
+        color = t["line"] if not n else t["bronze"] if level < .34 else t["silver"] if level < .52 else t["gold"]
+        out += (f'<g transform="rotate({angle:.2f} {c} {c})"><rect class="ray" x="{c - 1:.0f}" y="{c - inner - length:.1f}" width="2.3" height="{length:.1f}" rx="1.1" fill="{color}" '
+                f'style="animation-delay:{.2 + i * .004:.2f}s,{3 + i * 9 / 365:.2f}s"/></g>')
+        if day.day == 1:
+            a = math.radians(angle + 13)
+            out += text(c + 184 * math.sin(a), c - 184 * math.cos(a) + 4, day.strftime("%b"), 12.5, "m", "middle")
+    out += f'<g class="hand"><path d="M{c} {c - inner + 6}V{c - inner - 84}" stroke="{t["ink"]}" stroke-width="2" stroke-linecap="round"/><circle cx="{c}" cy="{c - inner + 6}" r="4" fill="{t["ink"]}"/></g>'
+    width = len(str(active)) * 58 * .6
+    out += counter(c - width / 2, c + 8, active, 58, t["ink"])
+    out += text(c, c + 34, "active days", 15, "s", "middle") + text(c, c + 54, "in the last year", 13, "m", "middle")
+    css = REEL + f"""
+.ray{{transform-box:fill-box;transform-origin:bottom;animation:ray .9s {EASE} backwards,ping 9s linear infinite}}
+@keyframes ray{{from{{transform:scaleY(0)}}}}@keyframes ping{{0%{{transform:scaleY(1.18)}}5%,100%{{transform:none}}}}
+.hand{{transform-origin:{c}px {c}px;animation:hand 9s linear 3s infinite}}@keyframes hand{{to{{transform:rotate(360deg)}}}}"""
+    frame = rect(.75, .75, size - 1.5, size - 1.5, 14, t["card"], t["line"], 'stroke-width="1.5"')
+    return svg(size, size, t, f"My last year as a ring, one ray per day: {active} active days.", frame + out, css)
+
+
+# ---------------------------------------------------------------- 9. Breakout
+
+def breakout(t, m, d):
+    """Plays a real game on the last year of contributions, then draws the recording."""
+    rnd = random.Random(94)
+    w, h, weeks = (420, 330, 26) if m else (860, 370, 53)
+    cell = (w - (24 if m else 40)) / weeks
+    left, top, gapless = 12 if m else 20, 62, cell - (2.5 if m else 3)
+    floor, r, speed = h - 26, 5 if m else 6, 520 if m else 760
+    paddle_w = 62 if m else 92
+    sunday = d["today"] - dt.timedelta(days=(d["today"].weekday() + 1) % 7)
+    start = sunday - dt.timedelta(weeks=weeks - 1)
+    grid = {(c, k): d["days"].get(start + dt.timedelta(days=c * 7 + k), 0) for c in range(weeks) for k in range(7)
+            if start + dt.timedelta(days=c * 7 + k) <= d["today"]}
+    bricks = {key for key, n in grid.items() if n}
+    peak = max(max(grid.values()), 1)
+
+    def centre(key):
+        return left + key[0] * cell + gapless / 2, top + key[1] * cell + gapless / 2
+
+    balls = [dict(x=w * f, y=floor - 40 - i * 70, vx=0, vy=speed, log=[]) for i, f in enumerate((.3, .5, .7))]
+    for b in balls:
+        b["log"].append((0, b["x"], b["y"]))
+    hits, catches, now, step = {}, [(0, w / 2)], 0.0, 1 / 400
+    while bricks and now < 70:
+        now += step
+        for b in balls:
+            b["x"] += b["vx"] * step
+            b["y"] += b["vy"] * step
+            turned = False
+            if (b["x"] < r and b["vx"] < 0) or (b["x"] > w - r and b["vx"] > 0):
+                b["vx"], turned = -b["vx"], True
+            if b["y"] < top - 14 and b["vy"] < 0:
+                b["vy"], turned = -b["vy"], True
+            if b["y"] > floor - r and b["vy"] > 0:
+                near = sorted(bricks, key=lambda q: abs(centre(q)[0] - b["x"]))[:max(12, len(bricks) // 3)]
+                tx, ty = centre(rnd.choice(near)) if near else (w / 2, top)
+                dist = math.hypot(tx - b["x"], ty - b["y"])
+                b["vx"], b["vy"], turned = speed * (tx - b["x"]) / dist, speed * (ty - b["y"]) / dist, True
+                catches.append((now, b["x"]))
+            col, row = int((b["x"] - left) // cell), int((b["y"] - top) // cell)
+            for key in ((col, row), (col - 1, row), (col + 1, row), (col, row - 1), (col, row + 1)):
+                if key not in bricks:
+                    continue
+                cx, cy = centre(key)
+                dx, dy = b["x"] - cx, b["y"] - cy
+                if abs(dx) < gapless / 2 + r * .8 and abs(dy) < gapless / 2 + r * .8:
+                    bricks.discard(key)
+                    hits[key] = now
+                    if abs(dx) > abs(dy):
+                        b["vx"] = math.copysign(b["vx"], dx)
+                    else:
+                        b["vy"] = math.copysign(b["vy"], dy)
+                    turned = True
+                    break
+            if turned:
+                b["log"].append((now, b["x"], b["y"]))
+    end = now
+    total = end + 2.6  # time for the bricks to come back
+    for b in balls:
+        b["log"].append((end, b["x"], b["y"]))
+    dur = f'dur="{total:.2f}s" repeatCount="indefinite"'
+
+    def track(name, points):
+        points = points + [(total, points[-1][1])]
+        return (f'<animate attributeName="{name}" {dur} values="{";".join(f"{v:.0f}" for _, v in points)}" '
+                f'keyTimes="{";".join(f"{min(k / total, 1):.5f}".rstrip("0").rstrip(".") for k, _ in points)}"/>')
+
+    out = text(12 if m else 20, 34, "Breakout on my contributions" if m else "Breakout, played on my last year of contributions", 20 if m else 26, "b")
+    for key, n in grid.items():
+        cx, cy = centre(key)
+        x, y = cx - gapless / 2, cy - gapless / 2
+        out += rect(x, y, gapless, gapless, 3, t["tile"])
+        if not n:
+            continue
+        level = (n / peak) ** .45
+        color = t["bronze"] if level < .34 else t["silver"] if level < .52 else t["gold"]
+        anim = ""
+        if key in hits:
+            k = hits[key] / total
+            back = (end + .5 + key[0] / weeks * 1.6) / total
+            anim = (f'<animate attributeName="opacity" {dur} values="1;1;0;0;1;1" keyTimes="0;{k:.4f};{min(k + .12 / total, back):.4f};{back:.4f};{min(back + .3 / total, .9999):.4f};1"/>')
+        out += f'<rect class="bk" x="{x:.1f}" y="{y:.1f}" width="{gapless:.1f}" height="{gapless:.1f}" rx="3" fill="{color}">{anim}</rect>'
+        if key in hits:
+            k = hits[key] / total
+            out += (f'<circle class="fly" cx="{cx:.0f}" cy="{cy:.0f}" r="0" fill="none" stroke="{color}" stroke-width="2" opacity="0">'
+                    f'<animate attributeName="r" {dur} values="3;3;{cell * 1.3:.0f};3" keyTimes="0;{k:.4f};{min(k + .45 / total, .9999):.4f};1"/>'
+                    f'<animate attributeName="opacity" {dur} values="0;0;.9;0;0" keyTimes="0;{k:.4f};{min(k + .03 / total, .9998):.4f};{min(k + .45 / total, .9999):.4f};1"/></circle>')
+    keep = [catches[0]]
+    for c in catches[1:]:
+        if c[0] - keep[-1][0] > .02:
+            keep.append(c)
+    limit = paddle_w / 2 + 4
+    slide = [(k, min(max(x, limit), w - limit) - paddle_w / 2) for k, x in keep]
+    out += f'<rect class="fly" x="{w / 2 - paddle_w / 2}" y="{floor}" width="{paddle_w}" height="8" rx="4" fill="{t["ink"]}">{track("x", slide)}</rect>'
+    for b in balls:
+        out += (f'<circle class="fly" r="{r}" cx="{b["x"]:.0f}" cy="{b["y"]:.0f}" fill="{t["gold2"]}">'
+                f'{track("cx", [(k, x) for k, x, _ in b["log"]])}{track("cy", [(k, y) for k, _, y in b["log"]])}</circle>')
+    breakout.stats = dict(seconds=round(end), cleared=len(hits), left=len(bricks), bounces=[len(b["log"]) for b in balls])
+    css = "@media (prefers-reduced-motion:reduce){.bk{opacity:1!important}}"
+    return svg(w, h, t, "A game of Breakout played on my last year of GitHub contributions.", out, css)
+
+
+
 def button(t, label):
     w = 150
     body = rect(1, 1, w - 2, 42, 21, t["card"], t["line"], 'stroke-width="1.5"')
@@ -521,14 +745,15 @@ def main():
     data = fetch()
     OUT.mkdir(exist_ok=True)
     for theme, t in THEMES.items():
-        for name, draw in dict(hero=hero, logiq=logiq, activity=city, skills=schema).items():
+        for name, draw in dict(hero=hero, logiq=logiq, activity=city, skills=schema, journey=journey, breakout=breakout).items():
             for m in (False, True):
                 (OUT / f"{name}{'-mobile' if m else ''}-{theme}.svg").write_text(draw(t, m, data), encoding="utf-8", newline="\n")
-        for name, draw in dict(bacstage=bacstage, woms=woms, welllog=welllog, charity=charity).items():
+        for name, draw in dict(bacstage=bacstage, woms=woms, welllog=welllog, charity=charity, sphere=sphere,
+                               ring=lambda t: ring(t, data)).items():
             (OUT / f"{name}-{theme}.svg").write_text(draw(t), encoding="utf-8", newline="\n")
         for name in ("Portfolio", "LinkedIn", "Kaggle"):
             (OUT / f"{name.lower()}-{theme}.svg").write_text(button(t, name), encoding="utf-8", newline="\n")
-    print({k: v for k, v in data.items() if k != "days"})
+    print({k: v for k, v in data.items() if k != "days"}, breakout.stats)
 
 
 if __name__ == "__main__":

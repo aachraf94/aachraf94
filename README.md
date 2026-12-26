@@ -22,11 +22,24 @@
 </p>
 
 <p>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/journey-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/journey-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/journey-dark.svg"><img src="assets/journey-light.svg" alt="My path as a git log. ESI Algiers since 2021, Ourquilane (Yalidine group) since 2024, LOGIQ and Samsung Innovation Campus in 2025, Sonatrach in December 2025, Code213 in 2026, computer engineering degree with honours in June 2026, then Polytech Lyon." width="100%"></picture>
+</p>
+
+<p>
 <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/skills-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/skills-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg"><img src="assets/skills-light.svg" alt="My skills as a star schema. Warehouse: PostgreSQL, Oracle, star and snowflake schemas, Data Vault, SCD. Pipeline: Dagster, Talend, Pentaho, Alteryx, Spark. BI: Power BI, DAX, Power Query, Tableau, Excel. Machine learning: Python, pandas, R, PyTorch, scikit-learn, LLM, RAG. Software: TypeScript, Next.js, Django, Express, Redis, Socket.IO. Ops: Docker, Nginx, GitHub Actions, Linux, Bash." width="100%"></picture>
 </p>
 
 <p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/sphere-dark.svg"><img src="assets/sphere-light.svg" alt="A rotating 3D sphere of the tools I use." width="410"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/ring-dark.svg"><img src="assets/ring-light.svg" alt="My last year of contributions as a ring, one ray per day." width="410"></picture>
+</p>
+
+<p>
 <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/activity-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/activity-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img src="assets/activity-light.svg" alt="My GitHub activity as a 3D city, one tower per week since 2022, with contributions, merged pull requests, longest streak and main languages." width="100%"></picture>
+</p>
+
+<p>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/breakout-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/breakout-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/breakout-dark.svg"><img src="assets/breakout-light.svg" alt="A game of Breakout played on my last year of GitHub contributions." width="100%"></picture>
 </p>
 
 <sub>Every image is drawn by <a href="scripts/build.py">one Python script</a> and refreshed daily from the GitHub API.</sub>
