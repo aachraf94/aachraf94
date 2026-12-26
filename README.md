@@ -15,10 +15,10 @@
 </p>
 
 <p>
-<a href="https://chamiln17.github.io/BacStage/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bacstage-dark.svg"><img src="assets/bacstage-light.svg" alt="BacStage: predicts the engagement of about 10,000 course videos. Best capstone project, Samsung Innovation Campus." width="380"></picture></a>
-<a href="https://sonatrachep.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/woms-dark.svg"><img src="assets/woms-light.svg" alt="WOMS: oil well maps, analytics and live incident alerts, for Sonatrach." width="380"></picture></a>
-<a href="https://lnkd.in/p/eaiNjE2P"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/welllog-dark.svg"><img src="assets/welllog-light.svg" alt="Well log reconstruction at Sonatrach: six models compared to rebuild missing curves, the best one deployed in a Streamlit app." width="380"></picture></a>
-<a href="https://github.com/aachraf94/CharityWebsite"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/charity-dark.svg"><img src="assets/charity-light.svg" alt="Cœur Espoir: an open-source website for charities." width="380"></picture></a>
+<a href="https://chamiln17.github.io/BacStage/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/bacstage-dark.svg"><img src="assets/bacstage-light.svg" alt="BacStage: predicts the engagement of about 10,000 course videos. Best capstone project, Samsung Innovation Campus." width="410"></picture></a>
+<a href="https://sonatrachep.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/woms-dark.svg"><img src="assets/woms-light.svg" alt="WOMS: oil well maps, analytics and live incident alerts, for Sonatrach." width="410"></picture></a>
+<a href="https://lnkd.in/p/eaiNjE2P"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/welllog-dark.svg"><img src="assets/welllog-light.svg" alt="Well log reconstruction at Sonatrach: six models compared to rebuild missing curves, the best one deployed in a Streamlit app." width="410"></picture></a>
+<a href="https://github.com/aachraf94/CharityWebsite"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/charity-dark.svg"><img src="assets/charity-light.svg" alt="Cœur Espoir: an open-source website for charities." width="410"></picture></a>
 </p>
 
 <p>
