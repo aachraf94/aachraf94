@@ -184,13 +184,13 @@ def hero(t, m, _):
             col += len(bits[0]) + 1
 
     y = top + pitch * 15.6 + (34 if m else 48)
-    fs = 15 if m else 23
+    fs = 13.5 if m else 23
     x = left
-    for i, (role, width) in enumerate((("Data Engineer", 6.75), ("BI Engineer", 5.6), ("Data Analyst", 6.1))):
+    for i, (role, width) in enumerate((("Data Engineer", 6.75), ("BI Engineer", 5.6), ("Data Analyst", 6.1), ("Data Scientist", 6.75))):
         delay = 2.4 + i * .18
         out += (f'<g class="rise" style="animation-delay:{delay:.2f}s">{text(x, y, role, fs, "b")}'
                 f'<rect class="bar" x="{x}" y="{y + fs * .5:.1f}" width="{width * fs * .93:.0f}" height="{2 if m else 3}" rx="1.5" fill="{t["gold"]}" style="animation-delay:{4 + i * 2}s"/></g>')
-        x += width * fs + (18 if m else 34)
+        x += width * fs + (12 if m else 34)
     fs2 = 13 if m else 16
     y += 38 if m else 46
     lines = ["I turn raw data into decisions."]
@@ -208,9 +208,9 @@ def hero(t, m, _):
 @keyframes wave{{0%,9%,100%{{transform:none}}4%{{transform:translateY({-5 if m else -11}px)}}}}
 .dust{{opacity:.45;animation:drift 10s ease-in-out infinite alternate}}
 @keyframes drift{{from{{transform:translate(var(--x),var(--y)) rotate(-60deg);opacity:.12}}to{{transform:none;opacity:.6}}}}
-.bar{{transform-box:fill-box;transform-origin:left;animation:bar 6s ease-in-out infinite backwards}}
+.bar{{transform-box:fill-box;transform-origin:left;animation:bar 8s ease-in-out infinite backwards}}
 @keyframes bar{{0%{{transform:scaleX(0)}}12%,34%{{transform:scaleX(1);transform-origin:left}}35%{{transform-origin:right}}46%,100%{{transform:scaleX(0);transform-origin:right}}}}'''
-    return svg(w, h, t, "Achraf Abdelkebir. Data Engineer, BI Engineer, Data Analyst. I turn raw data into decisions.", out, css)
+    return svg(w, h, t, "Achraf Abdelkebir. Data Engineer, BI Engineer, Data Analyst, Data Scientist. I turn raw data into decisions.", out, css)
 
 
 # ---------------------------------------------------------------- 2. LOGIQ
