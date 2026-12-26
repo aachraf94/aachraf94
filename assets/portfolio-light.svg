@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 44" width="150" height="44" role="img" aria-label="Portfolio">
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;fill:#1f2328}
+.m{fill:#59636e}.b{font-weight:700}.s{font-weight:600}
+.rise{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.run{stroke-dasharray:.22 .78;animation:run 4s linear infinite}@keyframes run{to{stroke-dashoffset:-1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.fly{display:none}}
+</style>
+<rect x="1" y="1" width="148" height="42" rx="21" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1.5"/><rect class="run" pathLength="1" x="1" y="1" width="148" height="42" rx="21" fill="none" stroke="#d09000" stroke-width="2"/><text x="75" y="27" font-size="15" class="s" text-anchor="middle" >Portfolio</text>
+</svg>
